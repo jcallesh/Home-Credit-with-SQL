@@ -226,3 +226,6 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Personal study guide (not published)
+GUIA_PASO_A_PASO.md
