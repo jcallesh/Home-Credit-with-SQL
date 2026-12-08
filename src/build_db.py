@@ -12,7 +12,7 @@ import duckdb
 ROOT = Path(__file__).resolve().parents[1]
 os.chdir(ROOT)
 
-# Full rebuild from an empty file: everything comes from the CSVs, and
+# Full rebuild from an empty file. Everything comes from the CSVs, and
 # replacing tables in an existing file leaves it twice as large
 DB = Path('data/home_credit.duckdb')
 for f in (DB, Path(f'{DB}.wal')):

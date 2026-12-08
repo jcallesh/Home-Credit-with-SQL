@@ -1,4 +1,4 @@
--- Key integrity: rows and orphan rows (child rows whose key is missing
+-- Key integrity, counted as rows and orphan rows (child rows whose key is missing
 -- from the parent table) for each parent-child relation.
 
 CREATE OR REPLACE TABLE qc_key_summary AS

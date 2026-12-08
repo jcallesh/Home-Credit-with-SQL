@@ -1,5 +1,5 @@
 -- Load the raw CSV files into DuckDB, without changing them.
--- Paths are relative to the project root: run with python src/build_db.py
+-- Paths are relative to the project root. Run with python src/build_db.py
 
 -- 1. Current applications with the target (train)
 CREATE OR REPLACE TABLE application_train AS
@@ -31,7 +31,7 @@ CREATE OR REPLACE TABLE POS_CASH_balance AS
 SELECT *
 FROM read_csv('data/POS_CASH_balance.csv');
 
--- 7. Installments of previous loans: due and paid
+-- 7. Installments of previous loans, due and paid
 CREATE OR REPLACE TABLE installments_payments AS
 SELECT *
 FROM read_csv('data/installments_payments.csv');
