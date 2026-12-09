@@ -1,5 +1,14 @@
--- Load the raw CSV files into DuckDB, without changing them.
--- Paths are relative to the project root. Run with python src/build_db.py
+/*
+===============================================================================
+Name        : 01_load_raw.sql
+Author      : Juan Calles Hansen
+Description : Loads the raw CSV files into DuckDB, without changing them.
+              Paths are relative to the project root.
+Reads       : The CSV files in data/
+Creates     : The 8 data tables and column_description
+Run by      : python src/build_db.py
+===============================================================================
+*/
 
 -- 1. Current applications with the target (train)
 CREATE OR REPLACE TABLE application_train AS

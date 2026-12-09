@@ -1,6 +1,17 @@
--- Clean views of the applications and the previous applications.
--- Each view keeps every row and column of its raw table and replaces the
--- codes that stand for "no data" with NULL. The raw tables stay unchanged.
+/*
+===============================================================================
+Name        : 03_clean_views.sql
+Author      : Juan Calles Hansen
+Description : Clean views of the applications and the previous
+              applications. Each view keeps every row and column of its
+              raw table and replaces the codes that stand for "no data"
+              with NULL. The raw tables stay unchanged.
+Reads       : application_train, application_test, previous_application
+Creates     : application_train_clean, application_test_clean and
+              previous_application_clean (views)
+Run by      : python src/build_db.py
+===============================================================================
+*/
 
 -- 1. Current applications (train)
 CREATE OR REPLACE VIEW application_train_clean AS

@@ -1,5 +1,15 @@
--- Key integrity, counted as rows and orphan rows (child rows whose key is missing
--- from the parent table) for each parent-child relation.
+/*
+===============================================================================
+Name        : 02_quality_keys.sql
+Author      : Juan Calles Hansen
+Description : Key integrity, counted as rows and orphan rows (child rows
+              whose key is missing from the parent table) for each
+              parent-child relation.
+Reads       : The 8 data tables
+Creates     : qc_key_summary (table)
+Run by      : python src/build_db.py
+===============================================================================
+*/
 
 CREATE OR REPLACE TABLE qc_key_summary AS
 

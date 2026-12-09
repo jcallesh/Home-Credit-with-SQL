@@ -1,7 +1,19 @@
-"""Build data/home_credit.duckdb by running every sql/*.sql script in order.
+'''
+===============================================================================
+Name        : build_db.py
+Author      : Juan Calles Hansen
+Description : Builds data/home_credit.duckdb by running every script in
+              sql/ in order. It deletes the old file first, so every run
+              starts from the CSV files and gives the same database. It
+              can be run from any folder.
 
-Run it from anywhere: python src/build_db.py
-"""
+example:
+    python src/build_db.py
+
+Resources:
+    * Home Credit Default Risk data: https://www.kaggle.com/competitions/home-credit-default-risk/data
+===============================================================================
+'''
 import os
 import time
 from pathlib import Path
