@@ -7,7 +7,7 @@ Description : Key integrity, counted as rows and orphan rows (child rows
               parent-child relation.
 Reads       : The 8 data tables
 Creates     : qc_key_summary (table)
-Run by      : python src/build_db.py
+Run by      : python build_db.py
 ===============================================================================
 */
 

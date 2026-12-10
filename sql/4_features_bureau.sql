@@ -8,7 +8,7 @@ Description : Credit bureau features, one row per client (SK_ID_CURR).
               Clients with no loan in the bureau have no row here.
 Reads       : bureau
 Creates     : features_bureau (table)
-Run by      : python src/build_db.py
+Run by      : python build_db.py
 ===============================================================================
 */
 

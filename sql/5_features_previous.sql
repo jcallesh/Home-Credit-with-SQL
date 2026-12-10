@@ -9,7 +9,7 @@ Description : Features of the previous applications to Home Credit, one row
               Clients with no previous application have no row here.
 Reads       : previous_application_clean
 Creates     : features_previous (table)
-Run by      : python src/build_db.py
+Run by      : python build_db.py
 ===============================================================================
 */
 

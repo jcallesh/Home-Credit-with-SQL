@@ -6,7 +6,7 @@ Description : Loads the raw CSV files into DuckDB, without changing them.
               Paths are relative to the project root.
 Reads       : The CSV files in data/
 Creates     : The 8 data tables and column_description
-Run by      : python src/build_db.py
+Run by      : python build_db.py
 ===============================================================================
 */
 

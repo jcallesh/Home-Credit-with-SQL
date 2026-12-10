@@ -9,7 +9,7 @@ Description : Clean views of the applications and the previous
 Reads       : application_train, application_test, previous_application
 Creates     : application_train_clean, application_test_clean and
               previous_application_clean (views)
-Run by      : python src/build_db.py
+Run by      : python build_db.py
 ===============================================================================
 */
 

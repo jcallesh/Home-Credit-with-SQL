@@ -8,7 +8,7 @@ Description : Builds data/home_credit.duckdb by running every script in
               can be run from any folder.
 
 example:
-    python src/build_db.py
+    python build_db.py
 
 Resources:
     * Home Credit Default Risk data: https://www.kaggle.com/competitions/home-credit-default-risk/data
@@ -21,7 +21,7 @@ from pathlib import Path
 import duckdb
 
 # The SQL scripts use paths relative to the project root, so run from there
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parent
 os.chdir(ROOT)
 
 # Full rebuild from an empty file. Everything comes from the CSVs, and
