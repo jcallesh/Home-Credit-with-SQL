@@ -1,6 +1,6 @@
 /*
 ===============================================================================
-Name        : 03_clean_views.sql
+Name        : 3_clean_views.sql
 Author      : Juan Calles Hansen
 Description : Clean views of the applications and the previous
               applications. Each view keeps every row and column of its

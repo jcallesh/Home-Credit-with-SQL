@@ -1,6 +1,6 @@
 /*
 ===============================================================================
-Name        : 02_quality_keys.sql
+Name        : 2_quality_keys.sql
 Author      : Juan Calles Hansen
 Description : Key integrity, counted as rows and orphan rows (child rows
               whose key is missing from the parent table) for each

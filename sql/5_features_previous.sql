@@ -1,6 +1,6 @@
 /*
 ===============================================================================
-Name        : 05_features_previous.sql
+Name        : 5_features_previous.sql
 Author      : Juan Calles Hansen
 Description : Features of the previous applications to Home Credit, one row
               per client (SK_ID_CURR). previous_application_clean has one

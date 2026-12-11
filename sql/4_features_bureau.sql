@@ -1,6 +1,6 @@
 /*
 ===============================================================================
-Name        : 04_features_bureau.sql
+Name        : 4_features_bureau.sql
 Author      : Juan Calles Hansen
 Description : Credit bureau features, one row per client (SK_ID_CURR).
               bureau has one row per loan with another lender, so it is

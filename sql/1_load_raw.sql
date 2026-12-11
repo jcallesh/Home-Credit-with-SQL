@@ -1,6 +1,6 @@
 /*
 ===============================================================================
-Name        : 01_load_raw.sql
+Name        : 1_load_raw.sql
 Author      : Juan Calles Hansen
 Description : Loads the raw CSV files into DuckDB, without changing them.
               Paths are relative to the project root.
