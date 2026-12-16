@@ -24,10 +24,7 @@ WITH last_application AS (
     SELECT
         SK_ID_CURR,
         NAME_CONTRACT_STATUS AS PREV_LAST_STATUS,
-        ROW_NUMBER() OVER (
-            PARTITION BY SK_ID_CURR
-            ORDER BY DAYS_DECISION DESC, SK_ID_PREV DESC
-        ) AS RN
+        ROW_NUMBER() OVER (PARTITION BY SK_ID_CURR ORDER BY DAYS_DECISION DESC, SK_ID_PREV DESC) AS RN
     FROM previous_application_clean
 
 ),
@@ -36,16 +33,10 @@ previous_agg AS (
 
     SELECT
         SK_ID_CURR,
-
         COUNT(*) AS PREV_N_APPS,
+        COUNT(*) FILTER ( WHERE NAME_CONTRACT_STATUS = 'Approved') AS PREV_N_APPROVED,
 
-        COUNT(*) FILTER (
-            WHERE NAME_CONTRACT_STATUS = 'Approved'
-        ) AS PREV_N_APPROVED,
-
-        COUNT(*) FILTER (
-            WHERE NAME_CONTRACT_STATUS = 'Refused'
-        ) AS PREV_N_REFUSED,
+        COUNT(*) FILTER ( WHERE NAME_CONTRACT_STATUS = 'Refused') AS PREV_N_REFUSED,
 
         -- A share is the mean of a flag that is 1 for a refusal and 0 for
         -- any other status
@@ -61,7 +52,6 @@ previous_agg AS (
         -MAX(DAYS_DECISION) AS PREV_DAYS_SINCE_LAST
 
     FROM previous_application_clean
-
     GROUP BY SK_ID_CURR
 
 )
@@ -71,11 +61,8 @@ previous_agg AS (
 SELECT
     a.*,
     l.PREV_LAST_STATUS
-
 FROM previous_agg AS a
-
 JOIN last_application AS l
     ON a.SK_ID_CURR = l.SK_ID_CURR
-
 WHERE l.RN = 1
 ;

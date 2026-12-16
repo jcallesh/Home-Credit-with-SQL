@@ -58,5 +58,4 @@ SELECT
     "Row"       AS column_name,
     Description AS description,
     Special     AS special
-FROM read_csv('data/HomeCredit_columns_description.csv',
-              header = true, encoding = 'windows-1252');
+FROM read_csv('data/HomeCredit_columns_description.csv', header = true, encoding = 'windows-1252');

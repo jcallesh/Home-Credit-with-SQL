@@ -25,13 +25,8 @@ SELECT
     -- MONTHS_BALANCE counts back from the application (-1 is the latest
     -- month), so the last 12 months are -12 to -1. NULLIF leaves out the
     -- months with a limit of 0, where the share has no meaning
-    AVG(
-        AMT_BALANCE / NULLIF(AMT_CREDIT_LIMIT_ACTUAL, 0)
-    ) FILTER (
-        WHERE MONTHS_BALANCE >= -12
-    ) AS CC_UTILIZATION_1Y
+    AVG( AMT_BALANCE / NULLIF(AMT_CREDIT_LIMIT_ACTUAL, 0)) FILTER (WHERE MONTHS_BALANCE >= -12) AS CC_UTILIZATION_1Y
 
 FROM credit_card_balance
-
 GROUP BY SK_ID_CURR
 ;

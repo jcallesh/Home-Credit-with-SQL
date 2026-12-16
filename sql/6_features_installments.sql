@@ -18,7 +18,6 @@ CREATE OR REPLACE TABLE features_installments AS
 
 SELECT
     SK_ID_CURR,
-
     COUNT(*) AS INST_N,
 
     -- The 2,905 payments with no date are not counted as late, because a
@@ -32,18 +31,10 @@ SELECT
 
     -- Days late is the payment day minus the due day. GREATEST turns a payment
     -- made before its due date into 0 days late
-    MAX(
-        GREATEST(
-            DAYS_ENTRY_PAYMENT - DAYS_INSTALMENT,
-            0
-        )
-    ) AS INST_MAX_DAYS_LATE,
+    MAX(GREATEST(DAYS_ENTRY_PAYMENT - DAYS_INSTALMENT,0)) AS INST_MAX_DAYS_LATE,
 
-    COUNT(*) FILTER (
-        WHERE DAYS_ENTRY_PAYMENT - DAYS_INSTALMENT > 30
-    ) AS INST_N_DPD30
+    COUNT(*) FILTER (WHERE DAYS_ENTRY_PAYMENT - DAYS_INSTALMENT > 30) AS INST_N_DPD30
 
 FROM installments_payments
-
 GROUP BY SK_ID_CURR
 ;

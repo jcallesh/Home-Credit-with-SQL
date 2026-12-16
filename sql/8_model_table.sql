@@ -54,28 +54,19 @@ SELECT *
 
     ),
     -- Application-derived features
-
     -DAYS_BIRTH / 365.25 AS AGE_YEARS,
 
     -- NULL for the clients with no employer, the same ones marked by
     -- FLAG_NO_EMPLOYMENT in the clean view
     -DAYS_EMPLOYED / 365.25 AS YEARS_EMPLOYED,
-
-    AMT_CREDIT / NULLIF(AMT_INCOME_TOTAL, 0)
-        AS CREDIT_TO_INCOME,
-
-    AMT_ANNUITY / NULLIF(AMT_INCOME_TOTAL, 0)
-        AS ANNUITY_TO_INCOME,
-
-    AMT_CREDIT / NULLIF(AMT_GOODS_PRICE, 0)
-        AS CREDIT_TO_GOODS,
+    AMT_CREDIT / NULLIF(AMT_INCOME_TOTAL, 0) AS CREDIT_TO_INCOME,
+    AMT_ANNUITY / NULLIF(AMT_INCOME_TOTAL, 0) AS ANNUITY_TO_INCOME,
+    AMT_CREDIT / NULLIF(AMT_GOODS_PRICE, 0) AS CREDIT_TO_GOODS,
 
     -- The credit over the annuity is roughly the number of installments
-    AMT_CREDIT / NULLIF(AMT_ANNUITY, 0)
-        AS CREDIT_TERM
+    AMT_CREDIT / NULLIF(AMT_ANNUITY, 0) AS CREDIT_TERM
 
 FROM applications
-
 LEFT JOIN features_bureau USING (SK_ID_CURR)
 LEFT JOIN features_previous USING (SK_ID_CURR)
 LEFT JOIN features_installments USING (SK_ID_CURR)
