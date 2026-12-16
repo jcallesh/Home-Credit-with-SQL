@@ -7,8 +7,8 @@ The tables are loaded into DuckDB, and SQL checks their keys and cleans the code
 | Model | 5-fold CV AUC | Kaggle private AUC |
 |---|---|---|
 | Logistic regression | 0.763 | 0.755 |
-| HistGradientBoosting | 0.776 | 0.772 |
-| XGBoost | 0.778 | 0.776 |
+| HistGradientBoosting | 0.776 | 0.771 |
+| XGBoost | 0.779 | 0.777 |
 
 The Kaggle scores come from late submissions, made after the competition closed. The winning team of six people scored 0.806. Their [writeup](https://www.kaggle.com/c/home-credit-default-risk/discussion/64821) describes between 700 and 2,000 features, many of them over time windows, and a stack of more than 90 models. This project adds 27 features built in SQL to the application columns and a single model at a time.
 
