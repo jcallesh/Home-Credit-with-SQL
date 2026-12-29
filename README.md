@@ -20,5 +20,6 @@ Download the CSV files of the competition into `data/` and run `python build_db.
 2. `Transform_and_feature_engineering.ipynb` checks the features of each source and the model table.
 3. `Home_credit_default_risk.ipynb` fits the logistic regression and the HistGradientBoosting and writes their submission files.
 4. `XGBoost_fine_tuning.ipynb` tunes XGBoost, which runs on a GPU or more slowly on CPU, and writes its submission file.
+5. `Model_validation.ipynb` checks if the probabilities of XGBoost are true, how well it separates the clients, whether test looks like train, and how it works in each segment.
 
 `bureau_balance` and `POS_CASH_balance` are not used in this version.
